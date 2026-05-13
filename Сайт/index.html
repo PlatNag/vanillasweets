@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vanilla Sweets — Дніпро</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <h2>Menu</h2>
+        <ul>
+            <li><a href="#" onclick="showAbout()">Про нас</a></li>
+            <li><a href="#" onclick="showProducts()">Продукція</a></li>
+            <li class="dropdown">
+                <a href="#">Магазини ▼</a>
+                <div class="dropdown-content">
+                    <p>вул. Короленка, 2</p>
+                    <p>пр. Яворницького, 50</p>
+                    <p>ТЦ "Пасаж", 1 пов.</p>
+                </div>
+            </li>
+            <li class="dropdown">
+                <a href="#">Контакти ▼</a>
+                <div class="dropdown-content">
+                    <p>📞 +38 (067) 111-22-33</p>
+                    <p>📞 +38 (050) 444-55-66</p>
+                </div>
+            </li>
+        </ul>
+
+        <div class="cart-info">
+            <p id="cart-counter">Кошик: 0</p>
+            <p>Сума: <span id="total-price">0</span> грн</p>
+            <button onclick="openPayment()" style="width: 100%;">Оплатити</button>
+        </div>
+    </nav>
+
+    <main class="content">
+        <section id="about-section" style="display: none;">
+            <h1>Солодка історія вашого міста</h1>
+            <p>Вітаємо у світі Vanilla Sweets! Наша кондитерська у центрі Дніпра створює моменти радості щодня.</p>
+            <button onclick="showProducts()">До каталогу</button>
+        </section>
+
+        <section id="products-section">
+            <header><h1>Vanilla Sweets 🍦</h1></header>
+            
+            <h3>Солодощі</h3>
+            <div class="products-grid">
+                <div class="product-card"><img src="croissant.jpg" alt="Круасан" class="product-img"><h3>Круасан з шоколадом</h3><p>55 грн</p><button onclick="addToCart('Круасан з шоколадом', 55)">Купити</button></div>
+                <div class="product-card"><img src="eclear.jpg" alt="Еклер" class="product-img"><h3>Еклер ванільний</h3><p>60 грн</p><button onclick="addToCart('Еклер ванільний', 60)">Купити</button></div>
+                <div class="product-card"><img src="napoleon.jpg" alt="Наполеон" class="product-img"><h3>Класичний Наполеон</h3><p>85 грн</p><button onclick="addToCart('Наполеон', 85)">Купити</button></div>
+                <div class="product-card"><img src="macarons.jpg" alt="Макаруни" class="product-img"><h3>Набір макарунів</h3><p>150 грн</p><button onclick="addToCart('Макаруни', 150)">Купити</button></div>
+                <div class="product-card"><img src="cheesecake.jpg" alt="Чізкейк" class="product-img"><h3>Чізкейк Нью-Йорк</h3><p>95 грн</p><button onclick="addToCart('Чізкейк', 95)">Купити</button></div>
+                <div class="product-card"><img src="tiramisu.jpg" alt="Тірамісу" class="product-img"><h3>Тірамісу</h3><p>110 грн</p><button onclick="addToCart('Тірамісу', 110)">Купити</button></div>
+                <div class="product-card"><img src="brownie.jpg" alt="Брауні" class="product-img"><h3>Брауні</h3><p>65 грн</p><button onclick="addToCart('Брауні', 65)">Купити</button></div>
+                <div class="product-card"><img src="profitrole.jpg" alt="Профітролі" class="product-img"><h3>Профітролі</h3><p>75 грн</p><button onclick="addToCart('Профітролі', 75)">Купити</button></div>
+                <div class="product-card"><img src="donut.jpg" alt="Пончик" class="product-img"><h3>Пончик</h3><p>45 грн</p><button onclick="addToCart('Пончик', 45)">Купити</button></div>
+                <div class="product-card"><img src="marshmallow.jpg" alt="Зефір" class="product-img"><h3>Зефір</h3><p>40 грн</p><button onclick="addToCart('Зефір', 40)">Купити</button></div>
+            </div>
+
+            <h3 style="margin-top: 40px;">Кава</h3>
+            <div class="products-grid">
+                <div class="product-card"><img src="espresso.jpg" alt="Еспресо" class="product-img"><h3>Еспресо</h3><p id="price-espresso">30 грн</p><select onchange="updateCoffeePrice('espresso', this.value)"><option value="30">30 мл</option><option value="45">60 мл</option></select><button onclick="addCoffeeToCart('Еспресо', 'espresso')">Купити</button></div>
+                <div class="product-card"><img src="americano.jpg" alt="Американо" class="product-img"><h3>Американо</h3><p id="price-americano">35 грн</p><select onchange="updateCoffeePrice('americano', this.value)"><option value="35">200 мл</option><option value="50">400 мл</option></select><button onclick="addCoffeeToCart('Американо', 'americano')">Купити</button></div>
+                <div class="product-card"><img src="capu.jpg" alt="Капучіно" class="product-img"><h3>Капучіно</h3><p id="price-capu">45 грн</p><select onchange="updateCoffeePrice('capu', this.value)"><option value="45">200 мл</option><option value="65">400 мл</option></select><button onclick="addCoffeeToCart('Капучіно', 'capu')">Купити</button></div>
+                <div class="product-card"><img src="latte.jpg" alt="Лате" class="product-img"><h3>Лате</h3><p id="price-latte">50 грн</p><select onchange="updateCoffeePrice('latte', this.value)"><option value="50">200 мл</option><option value="70">400 мл</option></select><button onclick="addCoffeeToCart('Лате', 'latte')">Купити</button></div>
+            </div>
+        </section>
+
+        <div id="cart-details" style="margin-top: 40px;">
+            <h3>Ваш кошик:</h3>
+            <ul id="cart-items"></ul>
+        </div>
+    </main>
+
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePayment()">&times;</span>
+            <h2>Оплата</h2>
+            <form id="payment-form">
+                <input type="text" placeholder="Номер картки" maxlength="16" required>
+                <div style="display:flex; gap:5px;">
+                    <input type="text" placeholder="ММ/РР" maxlength="5" required>
+                    <input type="password" placeholder="CVV" maxlength="3" required>
+                </div>
+                <button type="submit" style="width:100%; margin-top:10px;">Підтвердити</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
